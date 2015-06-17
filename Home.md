@@ -4,7 +4,7 @@ For an introduction and overview, see the [mintty homepage](http://mintty.github
 
 Further information:
 <dl compact style="font-style: normal;">
-<dt>	[[<span style="font: normal;">Keycodes</span>]] 	<dd>Character sequences sent by keys in mintty
+<dt>	[<span style="font: normal;">[Keycodes]</span>] 	<dd>Character sequences sent by keys in mintty
 <dt>	[[CtrlSeqs]] 	<dd>Terminal control sequences (ESC sequences) specific to mintty
 <dt>	[[Tips]] 	<dd>Tips on setting up mintty and related programs
 <dt>	[[PuttyIssues]] <dd>PuTTY issues addressed in mintty
