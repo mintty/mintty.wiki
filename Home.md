@@ -3,7 +3,8 @@ for [Cygwin](http://cygwin.com) and [MSYS](http://mingw.org/wiki/MSYS).
 For an introduction and overview, see the [mintty homepage](http://mintty.github.io/).
 
 <style>
-dt {font-style: normal;}
+a {font-style: normal;}
+.internal {font-style: normal;}
 </style>
 Further information:
 <dl compact style="font-style: normal;">
