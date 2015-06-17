@@ -2,13 +2,9 @@ Mintty is a [terminal emulator](http://en.wikipedia.org/wiki/Terminal_emulator)
 for [Cygwin](http://cygwin.com) and [MSYS](http://mingw.org/wiki/MSYS).
 For an introduction and overview, see the [mintty homepage](http://mintty.github.io/).
 
-<style>
-a {font-style: normal;}
-.internal {font-style: normal;}
-</style>
 Further information:
 <dl compact style="font-style: normal;">
-<dt>	[[Keycodes]] 	<dd>Character sequences sent by keys in mintty
+<dt>	[[<span style="font: normal;">Keycodes</span>]] 	<dd>Character sequences sent by keys in mintty
 <dt>	[[CtrlSeqs]] 	<dd>Terminal control sequences (ESC sequences) specific to mintty
 <dt>	[[Tips]] 	<dd>Tips on setting up mintty and related programs
 <dt>	[[PuttyIssues]] <dd>PuTTY issues addressed in mintty
