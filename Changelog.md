@@ -1,3 +1,21 @@
+### 2.1.3 (30 July 2015) ###
+  * With position option, "centre" or "center" can be specified (#208).
+  * Enabled new character attributes strikeout, doubly-underlined, overlined.
+
+Zooming:
+  * Control-middle-mouse click resets zooming, complementing Control-mouse-wheel scroll in analogy to Control-+/-/0.
+  * New option ZoomMouse=off to disable mouse-wheel zooming.
+  * Enabled Shift-Ctrl-0 to reset zooming for font and window (#233).
+
+Fixes̈:
+  * Fixed crash after conditional daemonizing (#464, #465).
+  * Apply daemonizing for cloned window (Alt-F2) to avoid zombie process (thanks to Paul Townsend).
+  * Made conditional daemonizing the default again.
+  * New option -d to disable daemonizing as a workaround just in case...
+
+### 2.1.2 (24 July 2015) ###
+  * Detach from caller's terminal only with option -D.
+
 ### 2.1.1 (23 July 2015) ###
   * Tweaked Ctrl+TAB to not put current window into the background (~ #260).
   * Ctrl+click spawning: Syncing environment to Windows to avoid dropping environment after Alt-F2 (#360).
