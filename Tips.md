@@ -240,10 +240,12 @@ LC_ALL=zh_SG.utf8 mintty -o Font="MS Mincho" &
 ## Passing arguments from an environment with different character set ##
 
 To pass non-ASCII parameters to a command run from mintty using a specific 
-character encoding, proper conversion must be crafted. See issue #463 for 
-a discussion. For example, for a desktop shortcut to start a GBK-encoded 
-mintty starting in a specific directory with a non-ASCII name, use this 
-command line as a shortcut target:
+character encoding, proper conversion must be crafted.
+See issue [issue #463](https://github.com/mintty/mintty/issues/463) 
+for a discussion.
+For example, for a desktop shortcut to start a GBK-encoded mintty 
+starting in a specific directory with a non-ASCII name, 
+use this command line as a shortcut target:
 
 ```
 C:\cygwin\bin\mintty.exe -o Locale=C -o Charset=GBK /bin/bash -l -c "cd `echo D:/桌面 | iconv -f UTF-8`; exec bash"
