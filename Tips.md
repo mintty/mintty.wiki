@@ -18,10 +18,18 @@ The **[cygutils](http://www.cygwin.com/cygwin-ug-net/using-effectively.html#usin
 provides the **mkshortcut** utility for creating shortcuts from the command line. 
 See its manual page for details.
 
+A Windows shortcut can be associated with a **Shortcut key** so an instance 
+of mintty can be started using a hotkey. By default, an already running 
+instance would be focussed again with the associated hotkey. To have a 
+new instance started with every usage of the hotkey, use the command-line 
+option ```-D``` for mintty in the shortcut target.
+
 _Note:_ About interaction problems of icon, shortcut, and the Windows taskbar:
 In a Windows desktop shortcut, to achieve consistent icon behaviour, 
 the same icon should be specified in the shortcut properties (Change Icon...) 
-and the mintty command line (Target:).
+and the mintty command line (Target:),
+or (beginning 2.2.3) no icon should be specified on the command line as 
+mintty will then take the icon from the invoking shortcut.
 
 _Note:_ It is suggested to _not_ use the option AppID in a Windows desktop 
 shortcut, or follow the advice about avoiding trouble with taskbar grouping 
@@ -193,7 +201,14 @@ bindkey "^[[1;6I" prev
 
 ## Compose key ##
 
-Mintty uses the Windows keyboard layout system with its “dead key” mechanism for entering accented characters. X11, on the other hand, has the compose key mechanism for this purpose. The open source **[AllChars](http://allchars.zwolnet.com)** utility can be used to emulate that approach on Windows.
+Mintty uses the Windows keyboard layout system with its “dead key” mechanism 
+for entering accented characters, enhanced by self-composed characters 
+for dead-key combinations that Windows does not support (e.g. ẃ).
+X11, on the other hand, has the Compose key mechanism for this purpose. 
+The open source **[AllChars](http://allchars.zwolnet.com)** utility 
+can be used to emulate that approach on Windows; however, the old 
+version of it does not yet support Unicode while the new version does 
+not yet run stable.
 
 
 ## Changing colours ##
@@ -208,9 +223,17 @@ echo -ne '\e]11;#C0C0C0\a'  # Light gray background
 echo -ne '\e]12;#00FF00\a'  # Green cursor
 ```
 
-In mintty, the RGB colour values can also be specified using a comma-separated decimal notation, for example `255,0,0` instead of `#FF0000` for red. [X11 colour names](http://en.wikipedia.org/wiki/X11_color_names) are not currently supported though.
+In mintty, the RGB colour values can also be specified using a comma-separated decimal notation, 
+for example `255,0,0` instead of `#FF0000` for red. 
+[X11 colour names](http://en.wikipedia.org/wiki/X11_color_names) 
+are supported, too. See the examples below for all options.
 
-The 16 [ANSI colours](http://en.wikipedia.org/wiki/ANSI_escape_code#Colors) can be set in the configuration file or on the command line using settings such as _Blue_ or _BoldMagenta_. These are documented in the [configuration section](http://mintty.googlecode.com/svn/trunk/docs/mintty.1.html#27) of the manual. They can also be changed using xterm control sequences. Here they are with their default values:
+The 16 [ANSI colours](http://en.wikipedia.org/wiki/ANSI_escape_code#Colors) 
+can be set in the configuration file or on the command line using settings 
+such as _Blue_ or _BoldMagenta_. These are documented in the 
+[configuration section](http://mintty.github.io/mintty.1.html#CONFIGURATION) 
+of the manual. They can also be changed using xterm control sequences. 
+Here they are with their default values:
 
 ```
 echo -ne '\e]4;0;#000000\a'   # black
@@ -276,10 +299,10 @@ legacy issues with dedicated CJK fonts, meaning they can be narrow
 
 To select ambiguous-width characters to appear wide (as some applications 
 may expect), mintty should be run in a CJK locale (character encoding does 
-not need to be CJK) and with a respective CJK font, e.g.:
+not need to be CJK), e.g.:
 
 ```
-LC_ALL=zh_SG.utf8 mintty -o Font="MS Mincho" &
+LC_CTYPE=zh_SG.utf8 mintty &
 ```
 
 
