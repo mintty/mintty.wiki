@@ -1,3 +1,16 @@
+### 2.3.5 (4 Apr 2016) ###
+
+  * Reenable combined bold as font and colour for some mono-weight fonts (#536).
+
+### 2.3.4 (3 Apr 2016) ###
+
+  * Workaround for suspected compilation problem causing crash after daemonizing (#530).
+
+### 2.3.3 (21 Mar 2016) ###
+
+  * Limit font warning to fonts with neither ANSI nor system locale support (#527).
+  * Also include OEM/SYMBOL fonts with option -o ShowHiddenFonts=yes.
+
 ### 2.3.2 (20 Mar 2016) ###
 
   * Fixed 64 bit adaptation for weird Windows function.
