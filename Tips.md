@@ -54,7 +54,7 @@ shortcut, or follow the advice about avoiding trouble with taskbar grouping
 in the manual page.
 
 
-## Use mintty for Bash on Ubuntu on Windows (UoW) / Windows Subsystem for Linux (WSL) ##
+## Using mintty for Bash on Ubuntu on Windows (UoW) / Windows Subsystem for Linux (WSL) ##
 
 For users of cygwin or msys2:
 * From https://github.com/rprichard/wslbridge/releases, download the `wslbridge` archive corresponding to your system (cygwin/msys2 32/64 bit)
