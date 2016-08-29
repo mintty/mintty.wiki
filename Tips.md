@@ -60,13 +60,13 @@ For users of cygwin or msys2 (64 bit):
 * From https://github.com/rprichard/wslbridge/releases, download the `wslbridge` archive for your system
 * Install `wslbridge.exe` and `wslbridge-backend` into your /bin` directory
 * Make a desktop shortcut (Desktop right-click – New ▸ Shortcut) with 
- * Target: `X:\cygwin64\bin\mintty.exe /bin/winpty.exe %windir%/System32/bash.exe`
+ * Target: `X:\cygwin64\bin\mintty.exe /bin/winpty.exe %windir%/System32/bash.exe -l`
  * Icon location (Change Icon…): `%LOCALAPPDATA%\lxss\bash.ico`
 
 Replace ```X:\cygwin64``` with your cygwin x86_64 root directory path.
 If you prefer to use a cygwin or msys2 32-bit installation, further 
 replace ```System32``` with ```Sysnative``` in the target path.
-The "Start in:" directory does not matter if you include the bash "login" option 
+The “Start in:” directory does not matter if you include the bash “login” option 
 ```-l``` as shown above.
 
 
