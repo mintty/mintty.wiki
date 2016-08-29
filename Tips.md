@@ -56,18 +56,17 @@ in the manual page.
 
 ## Use mintty for Bash on Ubuntu on Windows (UoW) / Windows Subsystem for Linux (WSL) ##
 
-For users of cygwin or msys2 (64 bit):
-* From https://github.com/rprichard/wslbridge/releases, download the `wslbridge` archive for your system
-* Install `wslbridge.exe` and `wslbridge-backend` into your `/bin` directory
+For users of cygwin or msys2:
+* From https://github.com/rprichard/wslbridge/releases, download the `wslbridge` archive corresponding to your system (cygwin/msys2 32/64 bit)
+* Install `wslbridge.exe` and `wslbridge-backend` into your cygwin or msys2 `/bin` directory
 * Make a desktop shortcut (Desktop right-click – New ▸ Shortcut) with 
- * Target: `X:\cygwin64\bin\mintty.exe /bin/winpty.exe %windir%/System32/bash.exe -l`
+ * Target: `X:\cygwin64\bin\mintty.exe /bin/wslbrigde.exe -t /bin/bash.exe -l`
  * Icon location (Change Icon…): `%LOCALAPPDATA%\lxss\bash.ico`
 
-Replace ```X:\cygwin64``` with your cygwin x86_64 root directory path.
-If you prefer to use a cygwin or msys2 32-bit installation, further 
-replace ```System32``` with ```Sysnative``` in the target path.
-The “Start in:” directory does not matter if you include the bash “login” option 
-```-l``` as shown above.
+Replace ```X:\cygwin64``` with your cygwin or msys2 root directory path.
+The “Start in:” directory does not normally matter if you include the bash “login” option 
+```-l``` as shown above and have a typical Linux profile configuration.
+You may replace ```/bin/bash``` above with your favourite shell if desired.
 
 
 ## Starting mintty from a batch file ##
