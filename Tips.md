@@ -60,7 +60,7 @@ For users of cygwin or msys2:
 * From https://github.com/rprichard/wslbridge/releases, download the `wslbridge` archive corresponding to your system (cygwin/msys2 32/64 bit)
 * Install `wslbridge.exe` and `wslbridge-backend` into your cygwin or msys2 `/bin` directory
 * Make a desktop shortcut (Desktop right-click – New ▸ Shortcut) with 
- * Target: `X:\cygwin64\bin\mintty.exe /bin/wslbrigde.exe -t /bin/bash.exe -l`
+ * Target: `X:\cygwin64\bin\mintty.exe /bin/wslbridge.exe -t /bin/bash -l`
  * Icon location (Change Icon…): `%LOCALAPPDATA%\lxss\bash.ico`
 
 Replace ```X:\cygwin64``` with your cygwin or msys2 root directory path.
