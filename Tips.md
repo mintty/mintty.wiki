@@ -58,7 +58,7 @@ in the manual page.
 
 For users of cygwin or msys2 (64 bit):
 * From https://github.com/rprichard/wslbridge/releases, download the `wslbridge` archive for your system
-* Install `wslbridge.exe` and `wslbridge-backend` into your /bin` directory
+* Install `wslbridge.exe` and `wslbridge-backend` into your `/bin` directory
 * Make a desktop shortcut (Desktop right-click – New ▸ Shortcut) with 
  * Target: `X:\cygwin64\bin\mintty.exe /bin/winpty.exe %windir%/System32/bash.exe -l`
  * Icon location (Change Icon…): `%LOCALAPPDATA%\lxss\bash.ico`
