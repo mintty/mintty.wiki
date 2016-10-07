@@ -1,3 +1,44 @@
+### 2.6.2 (9 Oct 2016) ###
+
+Terminal geometry:
+  * Enabling initial scrollbar (as configured) on Windows 10 (#597).
+  * Adapting search bar height to font height (zooming, DPI scaling) (#85, #233).
+  * Fixed zoom anomaly (e.g. Shift+Ctrl+mouse) with search bar (#85, #233).
+  * Considering search bar (#85) for pixel size setting/reporting.
+
+DPI scaling:
+  * Tweaked DPI scaling of window decoration, considering option HandleDPI.
+  * Tuning window size according to DPI again.
+  * Workaround for Windows non-client DPI scaling ignoring window name for title bar.
+
+Character display:
+  * Support for "combining double" characters that cover two base characters (~#553).
+  * Expanding characters as appropriate for wide display (#123, /#570).
+  * Option --nobidi / --nortl to disable bidi mode (right-to-left support) (#592).
+
+Sixel image display:
+  * Changed non-graphic display substitute for Sixel image to space to reduce flickering (~#587).
+  * Changed non-graphic clipboard substitute for Sixel image to configurable string, default space (#587).
+  * Fixed Sixel colour registers handling (#593), thanks to Hayaki Saito.
+  * Stuffed Sixel buffer leak (#595).
+  * Fixed slow scrolling with Sixel images (Windows resource leak, #594).
+
+Configuration:
+  * New command line option --dir to change the initial working directory (#558, #58).
+  * Option --nobidi / --nortl to disable bidi mode (right-to-left support) (#592).
+  * Revised help text (-H).
+
+### 2.6.1 (18 Sep 2016) ###
+
+  * Tweaked DPI scaling to avoid terminal resizing on font selection (~#492).
+  * Enabling auto-scaling of window decoration (#547, #517, thanks to Jason Mansour #588).
+
+  * Option AllowSetSelection to enable OSC 52 control sequence to set clipboard for pasting (#258, thanks to kangjianbin).
+  * Tweaks for Sixel graphics feature.
+  * Tweaked underscore cursor position, considering row spacing (#589).
+
+  * Retaining config file comments (#574).
+
 ### 2.6.0 (8 Sep 2016) ###
 
   * Sixel graphics support (#572, thanks to Hayaki Saito).
@@ -260,7 +301,7 @@ Zooming:
   * New option ZoomMouse=off to disable mouse-wheel zooming.
   * Enabled Shift+Ctrl+0 to reset zooming for font and window (#233).
 
-Fixes̈:
+Fixes:
   * Fixed crash after conditional daemonizing (#464, #465).
   * Apply daemonizing for cloned window (Alt+F2) to avoid zombie process (thanks to Paul Townsend).
   * Made conditional daemonizing the default again.
