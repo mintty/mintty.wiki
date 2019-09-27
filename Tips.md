@@ -697,6 +697,15 @@ Font8=FangSong
 Font9=MingLiU
 ```
 
+A special name is `PictoSymbols` to assign an alternative font to 
+ranges of pictographic symbols, including arrows, mathematical and technical 
+symbols, shapes, dingbats, emoticons etc.
+Configuration example:
+```
+FontChoice=PictoSymbols:2
+Font2=DejaVu Sans Mono
+```
+
 
 ## Character width ##
 
@@ -983,7 +992,9 @@ is likely to reset the working directory to the home directory.
 
 The Virtual Tabs feature provides a list of all running mintty sessions 
 as well as configurable launch parameters for new sessions.
-By default, the list is shown in the extended context menu (Ctrl+right-click), 
+The session list is shown when right-clicking the title bar (if 
+virtual tabs mode is configured or with Ctrl) or ctrl+left-clicking it.
+By default, the list is also shown in the extended context menu (Ctrl+right-click), 
 the mouse button 5 menu, and the menus opened with the Ctrl+Menu key 
 and the Ctrl+Shift+I shortcut (if enabled).
 (Menu contents for the various context menu invocations is configurable.)
