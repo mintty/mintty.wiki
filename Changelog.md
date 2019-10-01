@@ -1,3 +1,12 @@
+### 3.0.4 (1 October 2019) ###
+
+Font rendering
+  * Exclude full-cell characters from auto-narrowing (#918).
+  * Fix adjustment of auto-narrowed characters (#918).
+
+Configuration
+  * Emojis - Placement values translatable (#919).
+
 ### 3.0.3 (28 September 2019) ###
 
 Terminal features
