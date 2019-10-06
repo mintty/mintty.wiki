@@ -1,3 +1,27 @@
+### 3.0.6 (6 October 2019) ###
+
+Terminal features
+  * Support for horizontal mouse scrolling (#925).
+  * Fixed sixel display which was broken in 3.0.3.
+
+Font rendering
+  * Changed default value CharNarrowing from 70 to 80 (#922).
+  * Excluding arrows, technical symbols, and other ranges from auto-narrowing (#922).
+
+Virtual Tabs
+  * User-definable key bindings for quick tab switching (#923, #699).
+
+Other
+  * Safe handling of missing shortcut title/appid (#920).
+
+Configuration
+  * New user-definable functions switch[-visible]-(prev|next) (#923).
+
+### 3.0.5 (2 October 2019) ###
+
+Configuration
+  * Fix handling of --WSL default distribution.
+
 ### 3.0.4 (1 October 2019) ###
 
 Font rendering
