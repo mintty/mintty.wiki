@@ -1,3 +1,10 @@
+### 3.2.0 (20 June 2020) ###
+
+Sixel and image display
+  * For overlapping images, fixed background and clipping borders (~#1010).
+  * Avoid image flickering by revised image list rendering strategy (#1010).
+  * New strategy to detect and collect overlayed images (~#1010).
+
 ### 3.1.8 (7 June 2020) ###
 
 Terminal features
@@ -7,7 +14,7 @@ Keyboard handling
   * Optional legacy Alt modifier fallback for AltGr key.
 
 Window handling
-  * Fixed crash with empty search pattern (#1011, ~#998).
+  * Fixed crash with empty search pattern (#1011).
 
 Configuration
   * Changing default CheckVersionUpdate=0 to disable version checking by default.
