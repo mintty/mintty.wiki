@@ -112,8 +112,8 @@ anymore in this case.
 ## Window session grouping ##
 
 For grouping of window icons in the taskbar, Windows uses the intricate 
-AppID concept as explained above. For grouping of desktop windows, as 
-used by the mintty session switcher or external window manipulation tools, 
+AppID concept as explained above. For grouping of desktop windows, as used by 
+the mintty session switcher or tabbar, or external window manipulation tools, 
 Windows uses the distinct but likewise intricate Class concept.
 Mintty provides flexible configuration to set up either of them, see manual.
 
@@ -756,6 +756,18 @@ FontChoice=Private:3
 Font3=MesloLGS NF
 ```
 
+### Dynamic fonts ###
+
+Mintty supports on-the-fly temporary font installation, especially for use 
+in a portable terminal application.
+Place font files into the subdirectory `fonts` of the mintty configuration 
+directory. All will be made available for mintty usage, there is currently 
+no mechanism to configure dynamic fonts explicitly. The number of font files 
+should be limited to avoid significant startup delay.
+To avoid having to set up an explicit `--configdir` invocation parameter, 
+fonts can be placed in the /usr/share/mintty/fonts folder of the portable 
+installation.
+
 
 ## Character width ##
 
@@ -766,7 +778,7 @@ Character width can be modified by a number of configuration or dynamic settings
 * `Charwidth=unicode`: use built-in rather than system-provided Unicode data
 * `Charwidth`: further options to handle double-width characters
 * `Charset`: may affect CJK ambiguous-width handling if used with `Locale`
-* `Font`: may affect CJK ambiguous-width handling if used with `Locale`
+* `Font`: may affect CJK ambiguous-width handling if locale support fails
 * `PrintableControls`: makes C1 or C0 control characters visible (width 1)
 * OSC 701: changes locale/charset, may affect ambiguous width handling
 * OSC 50: changes font, may affect ambiguous width handling (with `Locale`)
@@ -1059,12 +1071,9 @@ Add setting `-o Charwidth=ambig-wide` if desired.
 
 If mintty is used as a WSL terminal, the WSL side can be configured to run 
 a GB18030 locale as well to achieve full GB18030 support.
-Give option `--WSL` first as it implies `Charset=UTF-8` which then needs to 
-be overridden; also add setting `Charwidth=ambig-wide` to run compatible 
-with WSL locales and not derive ambiguous character width from the font:
 
 ```
-mintty --WSL[=...] -o Locale=zh_CN -o Charset=GB18030 -o Charwidth=ambig-wide
+mintty --WSL[=...] -o Locale=zh_CN -o Charset=GB18030
 ```
 
 ### Passing arguments from an environment with different character set ###
@@ -1181,7 +1190,7 @@ interactive image display.
 Mintty can emulate the Tektronix 4014 vector graphics terminal. 
 It switches to Tek emulation on the xterm sequence DECSET 38 (`\e[?38h`). 
 It is suggested to adjust the window size to the Tektronix 4010 resolution and aspect ratio before:
-* `echo -en "\e[4;780;1024t"`
+* `echo -en "\e[4;$780;$1024t"`
 
 The script `tek` in the mintty 
 [utils repository](https://github.com/mintty/utils) supports switching 
@@ -1284,15 +1293,16 @@ To install mintty outside a cygwin environment, follow a few rules:
 ### Bundling mintty with dedicated software ###
 
 To bundle an application which is not natively compiled on cygwin with mintty,
-some way of bridging the terminal interworking incompatiblity problems 
+cygwin 3.1.0 provides the ConPTY support to bridge the terminal interworking incompatiblity problems 
 ([pty incompatibility problem](https://github.com/mintty/mintty/issues/56) and
-[character encoding incompatibility problem](https://github.com/mintty/mintty/issues/376))
-needs to be integrated. A generic solution is [winpty](https://github.com/rprichard/winpty).
-To run WSL, use ʻwslbridge2’ instead (see above).
+[character encoding incompatibility problem](https://github.com/mintty/mintty/issues/376)).
+
 For software that is aware of Posix terminal conventions, it may be a feasible 
 solution if the software detects a terminal and its character encoding by 
 checking environment variable `TERM` and the locale variables and invokes 
 `stty raw -echo` to enable direct character-based I/O and disable 
 non-compatible signal handling. For this purpose, stty and its library 
 dependencies need to be bundled with the installation as well.
+
+To run WSL, use `wslbridge2` as a gateway (see above).
 

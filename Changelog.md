@@ -1,3 +1,41 @@
+### 3.4.1 (24 October 2020) ###
+
+Terminal features
+  * Fixed injected false visual tab indication (#1036).
+  * Escape sequences for stack of colours (XTPUSH/POP/REPORTCOLORS, xterm 357).
+  * Support multiple controls in OSC 4, 5, 10..19, 104, 105 (#1038, xterm).
+
+Window handling / Tabbar (thanks to K. Takata)
+  * Align position of new tabbar-enabled window with previous one (#1044).
+  * Tweaked tabbar handling for speed-up of title changes (#1043).
+  * Fixed startup position of maximised window (#1045).
+  * Fixed Alt+Shift+F2 and Alt+F2 behaviour on a maximised window (#1045).
+
+Font installation / Portable application
+  * Support dynamic installation of temporary fonts (#901, #1004).
+
+Window handling
+  * Clipboard selection can optionally contain TAB characters (#1037).
+  * Click-open link still after moving the mouse over the link area (#1039).
+  * Keep hotkey-started window in taskbar (#1035).
+  * Override font zooming also with Ctrl, to support FancyZones (#487).
+  * Fixed CopyAsHTML config glitch (#1042).
+
+Character encoding
+  * Revised locale handling and setting, especially with option Locale.
+  * Revised character width determination and setting, especially with option Locale.
+  * Revised setup of GB18030 encoding support.
+  * New option to enforce narrow ambiguous-width.
+  * Do not clear/overwrite all locale categories anymore by option Locale.
+  * Do not enforce UTF-8 encoding with WSL anymore.
+  * Propagate locale settings with option --WSL (mintty/wsltty#259).
+  * Do not enforce UTF-8 for WSL anymore.
+
+Configuration
+  * New option CopyTab (#1037).
+  * New option value Charwidth=ambig-narrow.
+  * New option OldLocale.
+
 ### 3.4.0 (19 September 2020) ###
 
 Window handling / Tabs
@@ -26,7 +64,7 @@ Configuration
   * New option TabBar and command-line option --tabbar (#944).
   * New user-definable functions clear-title, refresh.
   * New option LinesPerMouseWheelNotch (#1032).
-  * Option KeyFunctions: flexible specification of modifiers (in any order).
+  * Option KeyFunctions: flexible specification of modifiers (in any order) (#851).
 
 ### 3.3.0 (6 August 2020) ###
 
