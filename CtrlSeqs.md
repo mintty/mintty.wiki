@@ -206,6 +206,39 @@ special sequences; for details see
 See there also for an illustrated explanation of the meaning of _pos_ vs _size_ values.
 
 
+## Progress bar ##
+
+— EXPERIMENTAL —
+
+A progress indication on the taskbar icon can be switched or controlled with 
+this escape sequence.
+With a second parameter, the progress value can be controlled explicitly.
+With only one parameter, automatic progress detection is enabled, 
+scanning the current cursor line for a final percentage indication.
+Note that automatic progress bar can also be configured.
+
+| **sequence**                 | **comment**                                 |
+|:-----------------------------|:--------------------------------------------|
+| `^[[0%q`                     | disable progress indication                 |
+| `^[[1%q`                     | enable progress indication level 1 (green)  |
+| `^[[2%q`                     | enable progress indication level 2 (yellow) |
+| `^[[3%q`                     | enable progress indication level 3 (red)    |
+| `^[[`_level_`;`_percent_`%q` | set progress level (1..3) and value         |
+| `^[[8%q`                     | enable continuous "busy" indication         |
+
+An _OSC 9;4_ sequence (compatible with ConEmu or Windows Terminal) 
+is available too, alternatively supporting mnemonic parameters:
+
+| **sequence**                            | **comment**                       |
+|:----------------------------------------|:----------------------------------|
+| `^[]9;progress;off^G`                   | disable progress indication       |
+| `^[]9;progress;green^G`                 | enable green progress indication  |
+| `^[]9;progress;yellow^G`                | enable yellow progress indication |
+| `^[]9;progress;red^G`                   | enable red progress indication    |
+| `^[]9;progress;`_level_`;`_percent_`^G` | set progress level and value      |
+| `^[]9;progress;busy^G`                  | enable busy indication            |
+
+
 ## Mousewheel reporting ##
 
 Mintty includes support for sending mousewheel events to an application without having to enable full [xterm mouse tracking](http://invisible-island.net/xterm/ctlseqs/ctlseqs.html#Mouse%20Tracking), which takes over all mouse events and isn't supported by every application.
@@ -523,6 +556,8 @@ blinking interval in milliseconds.
 | **4**   | underscore   | no        |
 | **5**   | line         | yes       |
 | **6**   | line         | no        |
+| **7**   | box          | yes       |
+| **8**   | box          | no        |
 
 Furthermore, the following Linux console sequence can be used to set the 
 size of the active underscore cursor.
@@ -540,3 +575,19 @@ supported; cursor colour can be set with the OSC 12 sequence.)
 | **4**   | lower_half   |
 | **5**   | two_thirds   |
 | **6**   | full block   |
+
+
+## Printing and screen dump ##
+
+Mintty supports the following DEC, xterm and mintty Media Copy sequences:
+
+| **sequence** | **effect**                      |
+|:-------------|:--------------------------------|
+| `^[[0i`      | print screen to default printer |
+| `^[[5i`      | redirect output to printer      |
+| `^[[4i`      | end output to printer           |
+| `^[[?5i`     | copy output to printer          |
+| `^[[?4i`     | end output to printer           |
+| `^[[10i`     | save screen as HTML             |
+| `^[[12i`     | save screen as PNG image        |
+

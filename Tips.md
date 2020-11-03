@@ -11,8 +11,9 @@ For its configuration, it reads configuration files in this order:
 * `~/.minttyrc`
 
 For resource files to configure a colour scheme, 
-wave file for the bell character, localization files, emoji graphics,
-it looks for subfolders `themes`, `sounds`, `lang`, `emojis`, respectively, 
+wave file for the bell character, localization files, emoji graphics, 
+dynamic fonts, it looks for subfolders 
+`themes`, `sounds`, `lang`, `emojis`, `fonts`, respectively, 
 in the directories
 * `~/.mintty`
 * `~/.config/mintty`
@@ -780,10 +781,10 @@ Character width can be modified by a number of configuration or dynamic settings
 * `Charset`: may affect CJK ambiguous-width handling if used with `Locale`
 * `Font`: may affect CJK ambiguous-width handling if locale support fails
 * `PrintableControls`: makes C1 or C0 control characters visible (width 1)
-* OSC 701: changes locale/charset, may affect ambiguous width handling
+* [OSC 701](https://github.com/mintty/mintty/wiki/CtrlSeqs#locale): changes locale/charset, may affect ambiguous width handling
 * OSC 50: changes font, may affect ambiguous width handling (with `Locale`)
-* OSC 77119: turns some character ranges to wide characters
-* PEC: explicit character width attribute
+* [OSC 77119](https://github.com/mintty/mintty/wiki/CtrlSeqs#wide-characters): turns some character ranges to wide characters
+* [PEC](https://github.com/mintty/mintty/wiki/CtrlSeqs#explicit-character-width): explicit character width attribute
 
 See the [mintty manual](http://mintty.github.io/mintty.1.html) and
 [Control Sequences](https://github.com/mintty/mintty/wiki/CtrlSeqs)
@@ -978,6 +979,7 @@ Note that up to cygwin 2.10.0, it may be useful to set `Charwidth=unicode` in ad
 Emojis are displayed in the rectangular character cell group determined 
 by the cumulated width of the emoji sequence characters. The option 
 `EmojiPlacement` can adjust the location of emoji graphics within that area.
+You can use the escape sequence PEC to tune emoji width.
 
 ### Installing emoji resources ###
 
