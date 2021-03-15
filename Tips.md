@@ -45,6 +45,12 @@ The **[cygutils](http://www.cygwin.com/cygwin-ug-net/using-effectively.html#usin
 provides the **mkshortcut** utility for creating shortcuts from the command line. 
 See its manual page for details.
 
+### Smart login mode ###
+
+If invoked from a Windows shortcut (desktop or start menu), mintty starts 
+the shell in login mode implicitly (since mintty 3.4.7) unless disabled 
+with option `LoginFromShortcut`.
+
 ### Hotkey / Windows Shortcut key ###
 
 In a Windows shortcut (desktop or Start menu), a "Shortcut key" with 
@@ -892,6 +898,7 @@ interfere with mintty’s own bidi transformation.
 The actual window size is influenced by several parameters:
 * Font size / character height is the main parameter to determine the row height.
 * Row height is additionally affected by the “leading” information from the font.
+* Automatic row height adjustment method can be selected by setting `AutoLeading`.
 * Row height and column width can furthermore be tuned with setting `RowSpacing` and `ColSpacing`.
 * A gap between text and window border can be specified with setting `Padding` (default 1).
 
