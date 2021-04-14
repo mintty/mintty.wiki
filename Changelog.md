@@ -1,3 +1,27 @@
+### 3.5.0 (16 April 2021) ###
+
+Terminal features
+  * Revised and fixed handling of blink attribute (~#1097).
+  * Coloured blink substitution display (xterm), escape sequences OSC 5/6;2.
+  * Support distinct blink attribute for base and combining characters.
+  * Apply blink attribute to graphics.
+  * Escape sequence OSC 22 to set mouse pointer shape (xterm 367).
+  * Escape sequences DCS=1/2s for atomic/synchronous screen update (~#1098).
+  * Support progress detection (for implicit progress bar) also if iconized.
+  * Implicit (detected) progress bar uses configured colour.
+  * Escape sequences to reset progress bar colour mode to configured value.
+  * Escape sequence to change progress value only.
+
+Desktop integration
+  * New user-definable function win-toggle-keep-screen-on to disable screen saver.
+
+Configuration
+  * New option BlinkColour.
+  * New options MousePointer, AppMousePointer.
+  * Restored "Allow blinking" in Options dialog (#1097).
+  * WSL-specific detection of Term info availabilities (mintty/wsltty#278).
+  * Export TERM to WSL (mintty/wsltty#278).
+
 ### 3.4.7 (16 March 2021) ###
 
 Terminal features
@@ -25,12 +49,12 @@ Vector graphics (Tektronix 4014 mode)
 Window handling
   * Lines cleared from top of screen are scrolled into scrollback buffer (mintty/wsltty#272).
   * New user-definable function win-toggle-always-on-top (#1095).
-  * New heuristics to adjust row spacing to font metrics (mintty/wslttyw#257).
+  * New heuristics to adjust row spacing to font metrics (mintty/wsltty#257).
 
 Configuration
   * Run shell in login mode if terminal started from Windows shortcut.
   * New option LoginFromShortcut.
-  * New option AutoLeading (mintty/wslttyw#257).
+  * New option AutoLeading (mintty/wsltty#257).
   * New option EraseToScrollback.
   * New option TekStrap.
 
