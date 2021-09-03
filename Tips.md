@@ -395,6 +395,17 @@ Finally, a couple of bindings for convenient searching of the command history. J
 "\e[1;5B": history-search-forward
 ```
 
+To add interactive protection from injected commands, the readline feature 
+`enable-bracketed-paste` makes use of bracketed-paste mode to present 
+multi-line commands for confirmation before running them.
+It should _not_ be combined with `skip-csi-sequence` however which is 
+buggy as of bash 4.4.12 / readline 7.0.3.
+
+```
+set enable-bracketed-paste on
+# do not map "\e[": skip-csi-sequence
+```
+
 
 ## Unexpected behaviour with certain applications (e.g. vim) ##
 
@@ -520,6 +531,12 @@ bind-key -n User1 previous-window
 A number of options are available to customize the keyboard behaviour, 
 including user-defined function and keypad keys and Ctrl+Shift+key shortcuts.
 See the manual page for options and details.
+
+### Windows-style copy/paste key assignments ###
+
+If both settings `CtrlShiftShortcuts` and `CtrlExchangeShift` are enabled, 
+copy & paste functions are assigned to plain (unshifted) _Ctrl+C_ 
+and _Ctrl+V_ for those who prefer them to be handled like in Windows.
 
 
 ## Compose key ##
@@ -882,6 +899,12 @@ but not all such characters are handled, and there is no perfect solution
 that would also comply with the locale mechanism unless the terminal would 
 support proportional fonts.
 
+### Wide symbol overhang ###
+
+For symbol characters and emojis that are single-width by definition 
+(e.g. locale) but visually double-width, double-width display is supported 
+if the character is following by an adjacent single-width space character.
+
 
 ## Font rendering and geometry ##
 
@@ -1090,6 +1113,9 @@ LC_CTYPE=zh_CN.gbk mintty &
 However, as a legacy option, it is also possible to configure mintty with 
 distinct options `Locale` and `Charset`; note that despite the name, the 
 `Locale` parameter must *not* include an encoding suffix in this case.
+Note that combining `Locale` with an empty `Charset` setting results in 
+the implicit character encoding as defined by the respective locale 
+without suffix, which is not UTF-8 in most cases and may be unexpected.
 Take care to make sure that the child process has the same idea about the 
 character encoding as the terminal in this scenario.
 
