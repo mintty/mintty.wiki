@@ -1,3 +1,24 @@
+### 3.5.2 (13 November 2021) ###
+
+Unicode and Emoji data
+  * Unicode 14.0 update.
+
+Terminal features
+  * Fix (revert back) DECSDM (DECSET 80) Sixel Display mode (#1127, xterm 369).
+  * Sound file playing OSC 440 (#1122).
+  * DECPS tone playing support (#1122).
+  * Fixed LED state glitch when ScrollLock is held in auto-repeat.
+  * Extended scope of area attributes change functions DECCARA and DECRARA.
+  * Unscroll sequence CSI +T, filling lines from scrollback buffer (kitty).
+  * Changed default BracketedPasteByLine=0 for consistent appearance.
+
+Window handling
+  * Fixed -s max... options (#1124).
+  * Tweaked handling of positioning and size options.
+  * Always support negative position offset (#1123).
+  * Avoid position gap after Options Apply (#1126).
+  * Copy text: set proper clipboard timestamp.
+
 ### 3.5.1 (4 September 2021) ###
 
 Terminal features
@@ -19,8 +40,7 @@ Rendering
 
 Window handling
   * Ensure -w full to cover taskbar also with -B void (~#1114).
-Tab management
-  * Keep tabbar consistent (~#944, #699).
+  * Tab management: Keep tabbar consistent (~#944, #699).
 
 Initialisation
   * Font initialisation speedup (~#1113).
@@ -32,6 +52,7 @@ Configuration
   * New option BracketedPasteByLine.
   * Transparency button slider (#728, #140).
   * New user-definable function new-window-cwd to clone window in current directory (~#1106).
+  * New user-definable functions no-scroll, toggle-no-scroll, scroll-mode, toggle-scroll-mode.
 
 ### 3.5.0 (16 April 2021) ###
 
