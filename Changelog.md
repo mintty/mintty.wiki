@@ -1,3 +1,37 @@
+### 3.5.3 (3 February 2022) ###
+
+Terminal features
+  * Fixed combining characters colour rendering (~#710).
+
+Desktop integration
+  * WSL path conversion considers extended /etc/fstab entries (#1130).
+  * WSL path conversion supports UNC paths (#1130).
+  * Clipboard: strip terminating NUL (#1132).
+
+Window handling
+  * New key shortcut Shift+Shift+Alt+F2 (both Shift keys) to enforce new window outside tabbar.
+  * Distinct system menu items "New Window" and "New Tab" if tabbar enabled (mintty/wsltty#295).
+  * Limiting size of scrollback buffer to secure buffer and clipboard handling (#1134).
+  * Avoid position gap after Options Apply (~#1126) in more cases, especially scrollbar toggling.
+  * Always fix window position back to screen when widening beyond screen.
+  * Save as Image (from Ctrl+right-click) with Shift also opens the image (#1139).
+  * Horizontal scrolling feature (#138).
+
+Font rendering
+  * Tweak again handling of negative font leading (#948, #946).
+
+Hotkey functions and user-definable functions
+  * Deprecated default key assignments Control+Shift+N / +T / +P.
+  * New user-definable functions new-tab and new-tab-cwd.
+
+Configuration
+  * New option NewTabs (mintty/wsltty#295).
+  * New command-line option --newtabs.
+  * New option MaxScrollbackLines.
+  * Option OldModifyKeys to tune modified special keys.
+  * New command-line option --horbar.
+  * New user-definable functions for horizontal scrolling.
+
 ### 3.5.2 (13 November 2021) ###
 
 Unicode and Emoji data
@@ -27,7 +61,7 @@ Terminal features
   * Alternative escape sequence DECSET 2026 for synchronous screen update (#1098).
   * Optimise screen display speed on bell sound series (#1102, ~#865).
   * Italic emojis.
-  * Notify child process via iotcl also when scaling window with font size (xterm 368).
+  * Notify child process via ioctl also when scaling window with font size (xterm 368).
   * Bracketed paste mode: configurable splitting by line.
   * New user-definable functions no-scroll, toggle-no-scroll, scroll-mode, toggle-scroll-mode.
   * Management of the ScrollLock LED for consistence with actual status of special scroll features.
