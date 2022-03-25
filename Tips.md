@@ -209,7 +209,7 @@ of the shortcut may be set to `%USERPROFILE%`.
 On Windows 7, mintty may also be used as a terminal for the 
 Subsystem for UNIX-based applications (SUA), also known as Interix.
 For the mintty session launcher, this can be configured for the 
-available shells as follows (concatened with ‘;’ separator for multiple targets):
+available shells as follows (concatenated with ‘;’ separator for multiple targets):
 * `SessionCommands=Interix Korn Shell:/bin/winpty C:\Windows\posix.exe /u /c /bin/ksh -l`
 * `SessionCommands=Interix SVR-5 Korn Shell:/bin/winpty posix /u /p /svr-5/bin/ksh /c -ksh`
 * `SessionCommands=Interix C Shell:/bin/winpty posix /u /c /bin/csh -l`
@@ -293,6 +293,8 @@ environment (and note that MinGW is not msys in this context), and would
 occur in all pty-based terminals (like xterm, rxvt etc).
 
 Cygwin 3.1.0 compensates for this issue via the ConPTY API of Windows 10.
+On MSYS2, its usage can be enabled by setting MSYS=enable_pcon or 
+changing the default during installation.
 
 As a workaround on older versions of Cygwin or Windows, you can use 
 [winpty](https://github.com/rprichard/winpty) as a wrapper to invoke 
@@ -545,6 +547,30 @@ If both settings `CtrlShiftShortcuts` and `CtrlExchangeShift` are enabled,
 copy & paste functions are assigned to plain (unshifted) _Ctrl+C_ 
 and _Ctrl+V_ for those who prefer them to be handled like in Windows.
 
+It’s also possible to assign user-defined functions to modified 
+character keys with setting `KeyFunctions`; however, redefining 
+control character assignment (e.g. Control+C) or Alt-modified characters 
+(prefixing them with ESC) is not supported by default. 
+This would disable basic terminal features and may result in users 
+„shooting themselves in the foot“; overriding this protection is 
+possible by setting `ShootFoot`.
+
+Finally, it’s also possible to define Control+V as a paste function 
+independently of the terminal; add the following to your .bashrc file:
+```
+paste () {
+  CLIP=$(cat /dev/clipboard)
+  COUNT=$(echo -n "$CLIP" | wc -c)
+  READLINE_LINE="${READLINE_LINE:0:$READLINE_POINT}${CLIP}${READLINE_LINE:$READLINE_POINT}"
+  READLINE_POINT=$(($READLINE_POINT + $COUNT))
+}
+bind -x '"\C-v": paste'
+```
+and the following to your .inputrc file:
+```
+set bind-tty-special-chars off
+```
+
 
 ## Compose key ##
 
@@ -630,12 +656,18 @@ In the Options menu, section _Looks_, the _Theme_ popup offers theme files
 as stored in a resource directory for selection.
 This dialog field (or the “Color Scheme Designer” button for drag-and-drop) 
 can be used in different ways:
-* Popup the selection to choose a theme configured in your resource directory
+* (*) Popup the selection to choose a theme configured in your resource directory
 * Insert a file name (e.g. by pasting or drag-and-drop from Windows Explorer)
-* Drag-and-drop a theme file from the Internet (may be embedded in HTML page)
-* Drag-and-drop a colour scheme directly from the Color Scheme Designer (see below)
+* (*) Drag-and-drop a theme file from the Internet (may be embedded in HTML page)
+* (*) Drag-and-drop a colour scheme directly from the Color Scheme Designer (see below)
 
-(Option 3) 
+(* Option 1) 
+The default theme (since 3.6.0) is 
+[helmholtz](https://raw.githubusercontent.com/mintty/mintty/master/themes/helmholtz) 
+which provides a colour scheme of well-balanced appearance and luminance;
+see the comments in the theme file about its crafting principles.
+
+(* Option 3) 
 A number of colour schemes have been published for mintty, also 
 mintty supports direct drag-and-drop import of theme files in 
 iTerm2 or Windows terminal formats.
@@ -652,7 +684,7 @@ theme file, the name will be filled with its basename as a suggestion.
 As long as a colour scheme is loaded but not yet stored, and a name is 
 available in the Theme field, the “Store” button will be enabled.
 
-(Option 4) The 
+(* Option 4) The 
 [4bit Terminal Color Scheme Designer](http://ciembor.github.io/4bit/#) 
 lets you download a tuned colour scheme (top-right button “Get Scheme”).
 Click on the button “Color Scheme Designer” below the Theme field 
