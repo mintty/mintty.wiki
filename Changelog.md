@@ -1,3 +1,63 @@
+### 3.6.2 (13 Nov 2022) ###
+
+Unicode and Emoji data
+  * Unicode 15.0 update.
+
+Terminal features
+  * Status line area support (VT320, xterm 371), DECSSDT, DECSASD.
+  * Extended multi-line host-writable status area, DECSSDT 2 N.
+  * Combined sub/superscript attributes render small script (#1171).
+  * Adjusted subscript position (~#1171).
+  * Alternative DEC private SGRs for sub/superscript (#1171).
+  * Revamp line cursor handling, size changeable by CSI ? N c (#1157, #1175).
+  * Support DECSET 117 (DECECM, VT520).
+  * Added DECARR to DECRQSS.
+  * Prevent font zooming for resizing controls like CSI 8.
+  * Optionally visualize margins by dimming.
+
+Keyboard handling
+  * Not suppressing user-defined KeyFunctions for keypad keys in keypad modes (#1161).
+  * Alt+keypad-minus initiates decimal numeric input in case an Alt+numpad-digit key is assigned a user-defined function.
+
+Mouse handling
+  * Configurable modifiers for hovering and link opening (#1169).
+  * Support super and hyper modifiers with mouse functions.
+  * Fixed mouse pixel coordinates limits (DECSET 1016).
+
+Initialisation
+  * Grab focus again after showing the window, reducing focus delay for Windows 11 (#1113).
+
+Configuration
+  * Option OldKeyFunctionsKeypad (~#1161, not listed in manual).
+  * Option OpeningMod (#1169).
+  * New user-definable function reset-noask.
+  * Option DimMargins, user-definable function toggle-dim-margins.
+  * Option StatusLine, user-definable function toggle-status-line.
+  * Background image mode '+' for combined scaling and tiling (#1180).
+  * New user-definable function transparency-opaque (#1168).
+
+Other
+  * Fixed crash condition on user-defined commands (#1174).
+  * Add confirm dialog to Reset triggered by menu or Alt+F8 (#1173).
+
+### 3.6.1 (24 April 2022) ###
+
+Window handling
+  * Terminal reflow (#82, #219): fixed crash condition on irregular reflow chunks.
+  * Terminal reflow (#82, #219): fixed memory leak.
+
+Terminal features
+  * Visual input feedback: don't obscure text when just pressing Alt.
+  * Separate foreground and background values for ANSI colours (#1151).
+  * OSC 7704 for setting ANSI colours distinct from palette colours (#1151).
+
+Keyboard handling
+  * Support longer multi-char keyboard input (a.k.a. "ligatures" in Windows) (#1155).
+
+Configuration (contributed by Andy Koppe)
+  * ANSI colour specification accepts foreground ; background values (#1151).
+  * Tuned themes helmholtz (default) and kohlrausch for legibility (#1156).
+
 ### 3.6.0 (20 March 2022) ###
 
 Highlights
