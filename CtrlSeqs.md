@@ -284,7 +284,9 @@ Note that automatic progress bar can also be configured (option ProgressBar).
 | `^[[8%q`                     | enable continuous "busy" indication         |
 
 An _OSC 9;4_ sequence (compatible with ConEmu or Windows Terminal) 
-is available too, alternatively supporting mnemonic parameters:
+is available too, alternatively supporting mnemonic parameters.
+It supports additional values to switch the progress scan mode 
+(option `ProgressScan`).
 
 | **sequence**                            | **comment**                       |
 |:----------------------------------------|:----------------------------------|
@@ -295,6 +297,8 @@ is available too, alternatively supporting mnemonic parameters:
 | `^[]9;progress;default^G` _or empty_    | reset progress indication         |
 | `^[]9;progress;`_level_`;`_percent_`^G` | set progress level and value      |
 | `^[]9;progress;busy^G`                  | enable busy indication            |
+| `^[]9;progress;single^G`                | single-line scan mode             |
+| `^[]9;progress;multiple^G`              | multi-line scan mode              |
 
 
 ## Mousewheel reporting ##
@@ -331,6 +335,25 @@ Application mousewheel mode is controlled by these sequences:
 |:--------------|:--------------|
 | `^[[?7787l`   | cursor        |
 | `^[[?7787h`   | application   |
+
+
+## Readline mouse modes ##
+
+These three mode settings, switched by DECSET/DECRST sequences (xterm 379) 
+enable mouse-controlled editing on the command line (as detected by the 
+cursor position) by sending virtual cursor or erase keystrokes.
+
+| **sequence**  | **mode**                                                  |
+|:--------------|:----------------------------------------------------------|
+| `^[[?2001h`   | left button places cursor on command line                 |
+| `^[[?2002h`   | middle button pastes at current mouse position            |
+| `^[[?2003h`   | double right-click deletes selection until mouse position |
+
+Note that middle and right button functions only apply if the middle button 
+is configured to Paste (default) and the right button is configured to 
+Extend the selection, respectively.
+The respective DECRST sequences (ending with `l`) disable the corresponding mode.
+These modes can be preset with option `ClicksPlaceCursor` initially and on hard reset.
 
 
 ## Ambiguous width reporting ##
@@ -522,8 +545,9 @@ to be declared in your shell profile (e.g. `$HOME/.bashrc`).
 
 The following _OSC_ ("operating system command") sequence can be used to copy 
 the window title to the Windows clipboard (like menu function "Copy Title"):
+This sequence is disabled by default setting `AllowSetSelection=no`.
 
-> `^[]7721;1^G`
+> `^[]7721^G`
 
 
 ## Window title set ##
