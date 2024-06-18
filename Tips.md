@@ -187,7 +187,7 @@ installed, mintty can be called from cygwin to run a WSL terminal session:
 * `mintty --WSL` (for the Default distribution as set with `wslconfig /s` or `wsl -s`)
 
 Note, the `wslbridge2` gateways need to be installed in `/bin` for this purpose 
-(see below for details).
+(see below for details). (Fallback to legacy wslbridge on older Windows is supported.)
 
 A WSL terminal session can be configured for the mintty session launcher 
 in the config file, like:
@@ -756,6 +756,10 @@ Mintty also provides the command-line script ```mintheme``` which can
 display the themes available in the mintty configuration directories or 
 activate one of them in the current mintty window.
 
+Note that some theme files also define foreground/background or cursor colours, 
+which overrides manually changed settings of those. If you do not want that, 
+simply make a copy of the theme file with those settings removed.
+
 ### Background image ###
 
 As an alternative to a background colour, mintty also supports graphic 
@@ -1208,7 +1212,7 @@ all-users deployment of the emojis listed at Unicode.org and the flags emojis:
 You may also use the scripts for deployment in your preferred config directory.
 
 To deploy in your personal local resource folder:
-* `mkdir -p ~/.config//mintty/emojis; cd ~/.config/mintty/emojis`
+* `mkdir -p ~/.config/mintty/emojis; cd ~/.config/mintty/emojis`
 * `/usr/share/mintty/emojis/getemojis -d`
 * `/usr/share/mintty/emojis/getflags -de`
 
