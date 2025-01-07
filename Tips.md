@@ -461,6 +461,24 @@ set enable-bracketed-paste on
 ```
 
 
+## Paste protection ##
+
+Paste control can be tuned with these options, and used dynamically 
+via Bracketed paste mode (DECSET 2004, see above how to enable its 
+_usage_ for readline).
+
+### Ignore bracketed paste mode ###
+
+To disable the effect of bracketed paste mode, it can be ignored by setting
+`SuppressDEC=2004`.
+
+### Enhance paste control ###
+
+To enhance protection against malicious paste contents, setting 
+`ConfirmMultiLinePasting=yes` supports interactive control, while
+option `FilterPasteControls` can drop control characters from paste contents.
+
+
 ## Unexpected behaviour with certain applications (e.g. vim) ##
 
 If for example the PgUp and PgDn keys do not work in your editor, the reason 
@@ -650,6 +668,7 @@ for entering accented characters, enhanced by self-composed characters
 for dead-key combinations that Windows does not support (e.g. ẃ).
 
 Mintty also provides a Compose key, using X11 compose data.
+(See also wiki page [Versions](https://github.com/mintty/mintty/wiki/Versions).)
 It is configurable to Control, Shift, Alt, Super or Hyper, or CapsLock, 
 or to any key combination with user-definable function `compose` in 
 setting `KeyFunctions`.
@@ -948,6 +967,7 @@ Character width can be modified by a number of configuration or dynamic settings
 * OSC 50: changes font, may affect ambiguous width handling (with `Locale`)
 * [OSC 77119](https://github.com/mintty/mintty/wiki/CtrlSeqs#wide-characters): turns some character ranges to wide characters
 * [PEC](https://github.com/mintty/mintty/wiki/CtrlSeqs#explicit-character-width): explicit character width attribute
+* [Emoji width mode](https://github.com/mintty/mintty/wiki/CtrlSeqs#emoji-width-mode): forces emojis to double-cell width
 
 See the [mintty manual](http://mintty.github.io/mintty.1.html) and
 [Control Sequences](https://github.com/mintty/mintty/wiki/CtrlSeqs)
@@ -1284,9 +1304,19 @@ without suffix, which is not UTF-8 in most cases and may be unexpected.
 Take care to make sure that the child process has the same idea about the 
 character encoding as the terminal in this scenario.
 
+### Unicode support ###
+
+For character width and character name information, mintty supports 
+Unicode data also internally. Unicode with information is used if 
+option `Charwidth` is set to anthing other than the default `locale`.
+(See also wiki page [Versions](https://github.com/mintty/mintty/wiki/Versions).)
+
 ### GB18030 support ###
 
-Mintty has special support for the GB18030 character encoding which is not 
+Note: This special support is only applied for cygwin versions < 3.5 from 
+which cygwin supports GB18030 natively.
+
+Mintty has special support for the GB18030 character encoding which was not 
 supported by cygwin and therefore not available for interactive configuration 
 of the `Charset` setting in the Options dialog.
 Setting `Charset=GB18030` in a config file or on the command line invokes 
