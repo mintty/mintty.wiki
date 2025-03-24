@@ -196,6 +196,17 @@ and Block Elements (U+2580-U+259F). Others may be added in future versions.
 
 Note: SPD is a deprecated fun feature.
 
+### LAM/ALEF joining ###
+
+In Arabic LAM/ALEF single-cell joining mode, output of Arabic LAM followed 
+by either of ALEF, ALEF WITH MADDA ABOVE, ALEF WITH HAMZA ABOVE or BELOW 
+will be rendered in only one terminal cell.
+
+| **sequence**  | **ouput rendering** |
+|:--------------|:--------------------|
+| `^[[?2521l`   | LAM/ALEF ligatures take two cells (default)    |
+| `^[[?2521h`   | LAM/ALEF single-cell width (Arabic typography) |
+
 
 ## Reflow / Rewrap / Line rebreaking on resize ##
 
@@ -870,7 +881,7 @@ The sequence also affects the vertical line cursor.
 
 The following _OSC_ ("operating system command") sequence (xterm 367) 
 can be used to set the mouse pointer shape of the current mouse mode 
-(mintty maintains two different mouse pointer shapes, to distinguish 
+(mintty maintains three different mouse pointer shapes, to distinguish 
 application mouse reporting modes).
 Valid values are Windows predefined cursor names 
 (appstarting, arrow, cross, hand, help, ibeam, icon, no, size, sizeall, sizenesw, sizens, sizenwse, sizewe, uparrow, wait) 
