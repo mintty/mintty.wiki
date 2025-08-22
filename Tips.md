@@ -228,7 +228,7 @@ dropping the wslbridge gateways by default, since there were
 notoriously frequent cases where they would have failed to work.
 Launching WSL with the Windows built-in default launcher, however, 
 used to be a crook solution as it obstructed transparent terminal operation 
-by hooking the Windows \fIconhost\fP layer into the workflow.
+by hooking the Windows _conhost_ layer into the workflow.
 This deficiency can now be compensated by patching an updated `conhost.exe` 
 into Windows; see instructions about `conhost` further below.
 
@@ -373,7 +373,7 @@ As a workaround on older versions of Cygwin or Windows, you can use
 [winpty](https://github.com/rprichard/winpty) as a wrapper to invoke 
 the Windows program.
 
-### Text attribute handling from WSL and other Windows programs ###
+### Interaction with WSL and other Windows programs ###
 
 When running native Windows programs, like `wsl` access program to WSL, 
 or `cmd` and `powershell`, or MinGW-compiled Windows console applications, 
@@ -381,8 +381,8 @@ the `conhost` console layer of Windows interferes
 with escape sequence controls; even for WSL, it does not pass them through 
 transparently but imposes its own idea of terminal capabilities, mangling 
 basic controls like bold and reverse attributes, so bold text is enforced 
-to appear white. This broken behaviour was fixed for Windows 11 but not 
-back-ported to Windows 10.
+to appear white, and obstructing advanced text attributes. This broken 
+behaviour was fixed for Windows 11 but not back-ported to Windows 10.
 
 You can however fix the issue by updating your conhost layer to its update 
 as distributed with the Windows Terminal project.
@@ -1723,10 +1723,15 @@ cygwin 3.1.0 provides the ConPTY support to bridge the terminal interworking inc
 ([pty incompatibility problem](https://github.com/mintty/mintty/issues/56) and
 [character encoding incompatibility problem](https://github.com/mintty/mintty/issues/376)).
 
+In order to ensure pty functionality and thus an interactive terminal 
+interface (rather than just pipe-based terminal access), the relevant 
+terminfo entries should be bundled with mintty, as they are needed by 
+cygwin to properly support the Windows ConPTY layer.
+
 For software that is aware of Posix terminal conventions, it may be a feasible 
 solution if the software detects a terminal and its character encoding by 
-checking environment variable `TERM` and the locale variables and invokes 
-`stty raw -echo` to enable direct character-based I/O and disable 
-non-compatible signal handling. For this purpose, stty and its library 
-dependencies need to be bundled with the installation as well.
+checking environment variable `TERM` and the locale variables; in some cases 
+it may be useful to invoke `stty raw -echo` to enable direct 
+character-based I/O and disable non-compatible signal handling. (For this purpose, stty and its library 
+dependencies need to be bundled with the installation as well.)
 
