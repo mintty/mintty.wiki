@@ -388,10 +388,14 @@ You can however fix the issue by updating your conhost layer to its update
 as distributed with the Windows Terminal project.
 From the [release area](https://github.com/microsoft/terminal/releases), 
 among the Assets, download the WindowsTerminalPreview zip file of your 
-architecture, extract its `OpenConsole.exe`, rename it to `conhost.exe` 
-and replace the conhost program in your Windows System32 folder with it:
+architecture, or the .nuget package (which is also a zip file), 
+or get the 1.25 version, currently available in the "Canary" section 
+of the github project page;
+extract its `OpenConsole.exe`, rename it to `conhost.exe` 
+and replace the conhost program in your Windows System32 folder with it, 
+using an elevated shell ("Run as Administrator"):
 * Make a backup copy of conhost.exe first, just in case.
-* Then remove the original conhost.exe, or rename it as a backup.
+* Then rename the original conhost.exe (also as a backup); it cannot be removed while in use.
 * Then copy the OpenConsole.exe binary to conhost.exe.
 
 (Do **not** copy conhost.exe from Windows 11 into Windows 10.)
@@ -1366,6 +1370,9 @@ Emojis of the Google Noto Emoji font seem to be most popular and well
 available, therefore mintty 3.8.1 sets emoji style “noto” as default.
 
 ### Quick Guide to emoji installation ###
+
+With default emoji style setting `Emojis=noto`, it is sufficient to also 
+install package _emojis-noto_ to enable graphic emojis display.
 
 In the cygwin or MSYS2 mintty packages, the emoji download and deployment 
 scripts are installed in /usr/share/mintty/emojis, so do this for a common 
