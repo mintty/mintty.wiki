@@ -1,3 +1,45 @@
+### 3.8.2 (15 February 2026) ###
+
+Terminal features
+  * Change HTML print/export to write unwrapped lines by default (#1336).
+  * New escape sequence variation CSI 10 ; 8 i to print scrollback and screen (#1336).
+  * Revise HTML blinking and invisible attributes; enable copying (#1336).
+  * OSC 52 response mirrors requested clipboard/buffer (#1337).
+  * OSC 1337 Capabilities Feature Reporting (#1341, iTerm2).
+  * Primary Device Attributes report leaves out disabled features.
+  * Framework for embedding of ReGIS graphics.
+
+Graphics support
+  * ReGIS vector graphics support.
+
+Character rendering
+  * Optimise self-drawn Box Drawing characters for some speed-up (#1349).
+  * Howto: configure proper font-rendered box drawing characters (#1349).
+
+Keyboard handling
+  * Fix sticky modifier while in IME input mode (#1345).
+
+Touch screen handling
+  * Touch scrolling by recognition of Windows PAN gesture (#1073).
+
+Window handling
+  * Enable terminal rewrap on resize by default.
+  * Declare per-monitor high DPI support in manifest (#1339).
+
+Other
+  * The "About" display includes the mintty process ID.
+  * Enable saving image and HTML dumps to home directory, also in WSL (mintty/wsltty#372).
+  * Wiki: configuration example for text-to-speech output (~#1350).
+  * Fix log filter.
+
+Configuration
+  * New option ExportHTMLUnwrapped (#1336).
+  * New user-definable function export-html-all (~#1336).
+  * Change default setting RewrapOnResize=yes.
+  * Renamed option ImageClipChars from SixelClipChars, keeping old name as alias.
+  * New options ReGISFont, ReGISTension, ReGISGrid.
+  * New option TouchScroll.
+
 ### 3.8.1 (18 September 2025) ###
 
 Unicode and Emoji data
@@ -151,7 +193,7 @@ Window handling
   * Change mouse pointer while tab dragging (#1293).
   * Adapt dynamic tab drag highlighting (~#1293).
   * Swipe visualisation of tab reorder dragging (~#1293).
-  * New windows/Alt+F2 launches terminal on same monitor (broken since 2.9.5).
+  * New window/Alt+F2 launches terminal on same monitor (broken since 2.9.5).
   * Maximise/Restore keeps window on same monitor (broken since 3.6.5, ~#1226).
   * Virtual transparency: fix background offset on multiple monitors (#1296).
   * Virtual transparency: fix background offset with options Scrollbar=left or BorderStyle=frame/void (#1296).
