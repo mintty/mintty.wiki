@@ -709,6 +709,29 @@ See the manual page for options and details about
 
 See also the [[Keycodes]] wiki page.
 
+### Keypad usage ###
+
+Input sequences sent by the numeric keypad keys ("application keypad") 
+and the small cursor keypad keys ("editing keypad") vary with modes:
+* application keypad mode (ESC = or DECSET 66)
+* application cursor keys mode (DECSET 1)
+* VT220 keyboard mode
+
+Since it is a waste of finger movement resources to have identical 
+sequences for both, applications should benefit from being able to 
+distinguish the two keypads. Traditionally, this is only possible in 
+VT220 keyboard mode.
+Mintty until 3.8.2 had a special behaviour to also send 
+VT220 application keypad codes in non-VT220 mode 
+with application keypad mode enabled but application cursor keys disabled 
+(a combination that does not occur with applications that control 
+their screen settings via terminfo) but this used to confuse some 
+applications [issue #1357](https://github.com/mintty/mintty/issues/1357).
+From 3.8.3, this is no longer the default but can be enabled either by 
+setting option OldAppKeypad or if Escape key mode (DECSET 7727) is active, 
+based on the assumption that an application that uses Escape key mode 
+should also be prepared to interpret VT220 keypad codes.
+
 ### Backarrow key configuration ###
 
 By default, mintty sends `^?` (ASCII DEL) as the keycode for the Backarrow key.
@@ -774,6 +797,8 @@ The user-definable function `compose` can be used to assign the Compose
 function to other keys, e.g.
 * `KeyFunctions=CapsLock:compose`
 * `KeyFunctions=NumLock:compose`
+
+Since 3.8.3, shortcut override mode no longer disables a user-assigned Compose key.
 
 For a separate compose key solution, the most seamless and stable 
 **Compose Key for Windows** is 
@@ -871,14 +896,15 @@ mintty supports direct drag-and-drop import of theme files in
 iTerm2 format, Windows terminal format, or JSON-embedded mintty format.
 Look for the following repositories:
 * https://iterm2colorschemes.com/
-* https://github.com/oumu/mintty-color-schemes
-* https://github.com/goreliu/wsl-terminal/tree/master/src/etc/themes
+* https://github.com/mskyaxl/wsl-terminal/tree/master/src/etc/themes
+* https://github.com/pine2D/mintty-color-schemes
 * [4bit Terminal Color Scheme Designer](http://ciembor.github.io/4bit/#)
 
 The [4bit Terminal Color Scheme Designer](http://ciembor.github.io/4bit/#) 
 lets you nicely craft and tune a colour scheme in various dimensions 
 (like hue, saturation, lightness) that affect colours consistently.
-Select “Download Scheme” – “mintty” for the mintty format.
+Select “Download Scheme” – “mintty” for the mintty format,
+or drag-and-drop the tuned scheme from the URL bar onto the mintty Options theme field.
 
 Mintty also provides the command-line script ```mintheme``` which can 
 display the themes available in the mintty configuration directories or 
@@ -1020,14 +1046,37 @@ specifications preceding over the more general script specifications.
 FontChoice=Greek:3;|Greek Extended:4
 ```
 
+Note that setting FontSubst may be a better choice to configure 
+font substitution as automatically determined by glyph coverage:
+
+### Font substitution ###
+
+For character glyphs missing in the selected font, mintty can check 
+a configured sequence of other fonts to substitute.
+The sequence also refers to configured alternative fonts 
+(like secondary fonts configured with FontChoice, but using other criteria).
+
+With the following example setting, CJK characters not supported in 
+the current font will be taken from the Jigmo fonts instead, which 
+provide CJK glyphs for Unicode planes 1, 2, 3.
+```
+FontSubst=1,2,3
+Font1=Jigmo
+Font2=Jigmo2
+Font3=Jigmo3
+```
+
 ### Box Drawing characters ###
 
 For Box Drawing characters (U+2500..U+257F), most fonts do not provide 
-proper glyphs for seamless box drawing. The following font configuration 
-would fix that. However, self-drawn graphics may render a bit slower, 
+proper glyphs for seamless box drawing. Mintty handles this by drawing 
+those characters itself (and also some other graphic characters, from 
+VT100 and VT52 line drawing graphic characters, DEC Technical characters, 
+and Powerline symbols in the private range).
+However, self-drawn graphics may render a bit slower, 
 particularly on slower machines.
 The following combination of settings would disable self-drawing for 
-box charcters and also configure a suitable secondary font for them.
+box characters and also configure a suitable secondary font for them.
 ```
 BoxDrawing=no
 FontChoice=|Box Drawing:3
@@ -1058,12 +1107,14 @@ Character width can be modified by a number of configuration or dynamic settings
 * `Charset`: may affect CJK ambiguous-width handling if used with `Locale`
 * `Font`: may affect CJK ambiguous-width handling if locale support fails
 * `PrintableControls`: makes C1 or C0 control characters visible (width 1)
-* [DECSET 2521](https://github.com/mintty/mintty/wiki/CtrlSeqs#lamalef-joining): renders Arabic LAM/ALEF ligatures in single-cell width
+* `EmojiWidth`: sets default of emoji width mode
 * [DECSET 2027](https://github.com/mintty/mintty/wiki/CtrlSeqs#emoji-width-mode): “emoji width” mode, enforcing 2-cell wide emojis
+* [DECSET 2521](https://github.com/mintty/mintty/wiki/CtrlSeqs#lamalef-joining): renders Arabic LAM/ALEF ligatures in single-cell width
 * [OSC 701](https://github.com/mintty/mintty/wiki/CtrlSeqs#locale): changes locale/charset, may affect ambiguous width handling
 * OSC 50: changes font, may affect ambiguous width handling (with `Locale`)
 * [OSC 77119](https://github.com/mintty/mintty/wiki/CtrlSeqs#wide-characters): turns some character ranges to wide characters
 * [PEC](https://github.com/mintty/mintty/wiki/CtrlSeqs#explicit-character-width): explicit character width attribute
+* Appending variation selectors 15 or 16 (U+FE0E, U+FE0F) in emoji width mode.
 
 See the [mintty manual](http://mintty.github.io/mintty.1.html) and
 [Control Sequences](https://github.com/mintty/mintty/wiki/CtrlSeqs)
@@ -1073,6 +1124,13 @@ Note that with any of these settings, actual width properties as
 rendered on the screen and width assumptions of the `wcwidth` function 
 will be inconsistent then for the impacted characters, which may confuse 
 screen applications (such as editors) that rely on `wcwidth` information.
+
+### Unicode version enquiry ###
+
+If mintty is configured to use its own width tables (rather than the locale 
+API), the Secondary Device Attributes request (escape sequence `^[[>c`) 
+can be used to request the Unicode version which will be reported as the 
+third parameter of the response.
 
 ### Ambiguous width setting ###
 
@@ -1618,7 +1676,19 @@ gnuplot -e "splot [x=-3:3] [y=-3:3] sin(x) * cos(y)"
 ```
 
 Note that gnuplot uses black text on default background for captions 
-and coordinates so better not run it in a terminal with dark background.
+and coordinates so better not run it in a terminal with dark background, 
+or configure gnuplot to set an explicit background. The following 
+configuration is suggested in file `~/.gnuplot`:
+```
+set terminal sixel scroll truecolor background rgbcolor("bisque")
+```
+Some suitable moderate background colours are antiquewhite, 
+beige, light-gray, honeydew, gray, lemonchiffon, khaki, bisque, slategray.
+Further useful configuration options:
+```
+set termoption font "Comic Sans MS"
+#set termoption fontscale 1.0
+```
 
 ### ReGIS vector graphics ###
 
