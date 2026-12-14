@@ -475,6 +475,10 @@ change wide display modes for Indic and a range of long Unicode characters:
 | `^[]77119;1^G`         | Indic               |
 | `^[]77119;2^G`         | Long Unicode chars  |
 | `^[]77119;0^G`         | none                |
+| `^[[?2027h`    | emoji width mode, see below |
+| `^[[?2027l`    | disable emoji width mode    |
+| `^[[?7720h`    | wide graphic characters mode, see below |
+| `^[[?7720l`    | disable wide graphic characters         |
 
 Setting wide Indic mode, Indic characters with glyphs wider than a 
 single character cell will be displayed in double-width (like CJK characters).
@@ -615,7 +619,7 @@ The following rules describe the character sequences to be handled as
 5. The zero-width joiner U+200D forces the subsequent character to 
    also be treated like a combining character, thus not add any width.
 
-Note that by rule 0 neither actual glyph availabilty nor the listing 
+Note that by rule 0 neither actual glyph availability nor the listing 
 of an emoji sequence in Unicode data is required; this is important to 
 keep screen width predictable for applications; otherwise screen 
 positioning would be hardly manageable with respect to changing 
@@ -637,6 +641,27 @@ modify character width:
     In emoji width mode, it also enforces double-cell width character.
 
 
+## Wide graphics characters mode ##
+
+— EXPERIMENTAL —
+
+This mode makes graphic characters from the following ranges wide:
+  * Box Drawing (U+2500-U+257F)
+  * Block Elements (U+2580-U+259F)
+  * Powerline graphics (U+E0B0-U+E0BF without U+E0B5, U+E0B7)
+  * Symbols for Legacy Computing (U+1FB00-U+1FBFF)
+  * Symbols for Legacy Computing Supplement (U+1CC00-U+1CEBF)
+
+This feature is experimental in regard of future versions:
+  * Further ranges may be added.
+  * The control sequence may be changed to allow specific range selection.
+
+| **sequence**  | **width**                                        |
+|:--------------|:-------------------------------------------------|
+| `^[[?7720h`   | wide Box and Block characters and Legacy Symbols |
+| `^[[?7720l`   | normal (ambiguous width characters may be wide)  |
+
+
 ## Background image ##
 
 OSC 11 semantics is extended to set or change image background.
@@ -652,6 +677,14 @@ OSC 11 semantics is extended to set or change image background.
 If the background filename is followed by a comma and a number between 1 and 254, 
 the background image will be dimmed towards the background colour;
 with a value of 255, the alpha transparency values of the image will be used.
+
+
+## IME Cursor colour ##
+
+OSC 12 semantics is extended to change the cursor colour associated with the 
+current IME open mode, i.e. when it is used while IME open mode is active, 
+the IME cursor colour is changed (which can be preconfigured with 
+option IMECursorColour).
 
 
 ## Locale ##
@@ -929,10 +962,14 @@ blinking interval in milliseconds.
 | **4**   | underscore   | no        |
 | **5**   | line         | yes       |
 | **6**   | line         | no        |
-| **7**   | box          | yes       |
-| **8**   | box          | no        |
+| **7**   | default      | default   |
+| **11**  | box          | yes       |
+| **12**  | box          | no        |
 
 Note: There is one space character before the `q`.
+
+Note: Private values 11, 12 had to be moved from previous values 7, 8 
+as xterm 411 added value 7.
 
 ### Cursor size ###
 
